@@ -6,8 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The cosign key that signs releases comes from this repo's `cosign-signing` environment, which only the default branch and `v*.*.*` tags may use, instead of an org secret (a2198).
+
 
 ### Fixed
+
+- `[tool.sdlc] version-files` lists every other copy of the version (Containerfile, server.json, `__init__.py`, server.py), so the release commit moves them all; the release was refused with the Containerfile unlisted (a2198).
 
 - `.sdlc/bin/sdlc` is sdlc's current bootstrap again: cosign comes from Red Hat's hardened image on registry.access.redhat.com, never ghcr.io (a2130).
 
